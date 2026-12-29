@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Command, Download, Linkedin, MessageCircle, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Linkedin, MessageCircle, Plus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ThemeToggle } from "@/components/theme-toggle";
 import resumePdf from "@/assets/tejaswi-resume.pdf.asset.json";
 
 export const Route = createFileRoute("/resume")({
@@ -49,16 +48,8 @@ const education = [
 ];
 
 function ResumePage() {
-  const [quickOpen, setQuickOpen] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    setReady(true);
-    const shortcut = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setQuickOpen(open => !open); } };
-    document.addEventListener("keydown", shortcut);
-    return () => document.removeEventListener("keydown", shortcut);
-  }, []);
   return <div className="resume-page">
-    <header className="site-header resume-header"><div className="header-inner"><Link to="/" className="wordmark">Tejaswi<span className="wordmark-dot">.</span></Link><div className="header-actions">{ready && <button className="keyboard-button" aria-label="Open quick navigation" onClick={() => setQuickOpen(true)}><Command size={11} /> K</button>}<a href="https://mail.google.com/mail/?view=cm&fs=1&to=tejaswiom01%40gmail.com" target="_blank" rel="noopener noreferrer" className="pill pill-soft header-talk">Let’s talk <MessageCircle size={14} /></a></div></div></header>
+    <header className="site-header resume-header"><div className="header-inner"><Link to="/" className="wordmark">Tejaswi<span className="wordmark-dot">.</span></Link><div className="header-actions"><ThemeToggle /><a href="https://mail.google.com/mail/?view=cm&fs=1&to=tejaswiuiux7%40gmail.com" target="_blank" rel="noopener noreferrer" className="pill pill-soft header-talk">Let’s talk <MessageCircle size={14} /></a></div></div></header>
     <main>
       <section className="resume-hero"><div className="resume-container"><p className="resume-label">Resume</p><h1>5 years, turning complexity into clarity.</h1><p className="resume-introduction">I design intuitive websites, enterprise dashboards, and<br className="desktop-break" /> user-centered digital experiences, from research to delivery.</p><div className="resume-stats"><div><strong>5</strong><span>years of experience</span></div><div><strong>2</strong><span>companies</span></div><div><strong>UI/UX</strong><span>design & leadership</span></div></div><a href={resumePdf.url} download="Tejaswi-K-Resume.pdf" className="pill pill-primary">Download PDF <Download size={14} /></a></div></section>
       <div className="resume-container resume-body">
@@ -71,6 +62,5 @@ function ResumePage() {
       </div>
     </main>
     <footer className="footer resume-container"><Link to="/" className="wordmark">Tejaswi<span className="wordmark-dot">.</span></Link><p>Designed with intention. © {new Date().getFullYear()}</p><Link to="/">Back to portfolio <ArrowRight size={14} /></Link></footer>
-    <Dialog open={quickOpen} onOpenChange={setQuickOpen}><DialogContent className="portfolio-dialog"><DialogTitle className="dialog-title">Where would you like to go?</DialogTitle><DialogDescription>A shortcut to the good stuff.</DialogDescription><div className="quick-links resume-quick-links"><Link to="/" hash="work">Selected work <ArrowRight size={17} /></Link><Link to="/" hash="experiments">Experiments <ArrowRight size={17} /></Link><Link to="/" hash="contact">Contact <ArrowRight size={17} /></Link></div></DialogContent></Dialog>
   </div>;
 }
